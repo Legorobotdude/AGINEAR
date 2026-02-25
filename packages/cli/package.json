@@ -1,0 +1,25 @@
+{
+  "name": "@devplan/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "devplan": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts",
+    "dev": "tsup src/index.ts --format esm --watch",
+    "test": "vitest run --passWithNoTests",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@devplan/core": "workspace:*",
+    "@devplan/web": "workspace:*",
+    "chalk": "^5.3.0",
+    "commander": "^12.0.0"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^2.0.0"
+  }
+}

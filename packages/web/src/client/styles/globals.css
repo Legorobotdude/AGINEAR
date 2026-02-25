@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+      'Helvetica Neue', Arial, sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgb(71 85 105);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(100 116 139);
+  }
+}
+
+@layer components {
+  .kanban-column {
+    @apply flex flex-col bg-slate-800/50 rounded-xl border border-slate-700/50 min-w-[300px] max-w-[350px];
+  }
+
+  .task-card {
+    @apply bg-slate-800 rounded-lg border border-slate-700/50 p-3 cursor-grab
+           hover:border-slate-600 hover:bg-slate-700/70 transition-all duration-150;
+  }
+
+  .task-card:active {
+    @apply cursor-grabbing;
+  }
+
+  .modal-overlay {
+    @apply fixed inset-0 bg-black/60 flex items-center justify-center z-50 backdrop-blur-sm;
+  }
+
+  .modal-content {
+    @apply bg-slate-800 rounded-xl border border-slate-700 shadow-2xl w-full max-w-lg mx-4;
+  }
+}
