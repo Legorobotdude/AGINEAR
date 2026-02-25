@@ -11,6 +11,7 @@
   "scripts": {
     "build": "vite build && tsup src/server.ts --format esm",
     "dev": "vite dev",
+    "dev:api": "tsup src/server.ts --format esm && node dist/server.js --api-only --port 4041",
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest"
   },

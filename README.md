@@ -339,6 +339,29 @@ packages/
   web/      # Express server + React SPA (Vite + Tailwind + @dnd-kit)
 ```
 
+### Publishing a New Version
+
+1. Bump the version in two places:
+   - `publish-package.json` — the `"version"` field (this is what npm sees)
+   - `packages/cli/src/index.ts` — the `.version()` call in Commander (this is what `aginear --version` prints)
+
+2. Build, pack, and verify:
+   ```bash
+   pnpm run publish:build
+   pnpm run publish:pack       # creates aginear-<version>.tgz in repo root
+   ```
+
+3. Publish:
+   ```bash
+   cd dist && npm publish --access public
+   ```
+
+The `publish:build` script does the following:
+- Builds all workspace packages (`pnpm -r build`)
+- Bundles `cli`, `mcp`, and `server` entry points into `dist/` via tsup, inlining `@devplan/*` workspace deps while keeping third-party deps external
+- Copies the web client assets, `publish-package.json`, README, and LICENSE into `dist/`
+- Prepends the Node shebang to `dist/cli.js`
+
 ### Key Design Decisions
 
 - **No markdown AST library** -- Custom line-by-line CST parser that preserves every byte. `serialize(parse(input)) === input`.

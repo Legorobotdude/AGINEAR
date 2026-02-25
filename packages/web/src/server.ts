@@ -22,6 +22,7 @@ const __dirname = dirname(__filename);
 export interface ServerOptions {
   port?: number;
   cwd?: string;
+  apiOnly?: boolean;
 }
 
 export async function startServer(options: ServerOptions = {}): Promise<void> {
@@ -38,17 +39,53 @@ export async function startServer(options: ServerOptions = {}): Promise<void> {
   // API routes
   app.use(createRoutes({ todoPath, roadmapPath }));
 
-  // Serve static client files
-  const clientDir = join(__dirname, 'client');
-  if (existsSync(clientDir)) {
-    app.use(express.static(clientDir));
-    app.get('*', (_req, res) => {
-      res.sendFile(join(clientDir, 'index.html'));
-    });
+  // Serve static client files (skip in API-only mode for dev)
+  if (!options.apiOnly) {
+    const clientDir = join(__dirname, 'client');
+    if (existsSync(clientDir)) {
+      app.use(express.static(clientDir));
+      app.get('*', (_req, res) => {
+        res.sendFile(join(clientDir, 'index.html'));
+      });
+    }
   }
 
-  const server = createServer(app);
-  const wss = new WebSocketServer({ server });
+  const maxRetries = 10;
+  let currentPort = port;
+
+  const server = await new Promise<ReturnType<typeof createServer>>((resolve, reject) => {
+    const tryListen = (): void => {
+      const s = createServer(app);
+      s.once('error', (err: NodeJS.ErrnoException) => {
+        if (err.code === 'EADDRINUSE' && currentPort - port < maxRetries) {
+          currentPort++;
+          tryListen();
+        } else {
+          reject(err);
+        }
+      });
+      s.listen(currentPort, () => resolve(s));
+    };
+    tryListen();
+  });
+
+  if (currentPort !== port) {
+    console.log(`Port ${port} in use, using ${currentPort} instead`);
+  }
+  console.log(`AGINEAR running at http://localhost:${currentPort}`);
+
+  const wss = new WebSocketServer({ noServer: true });
+
+  server.on('upgrade', (request, socket, head) => {
+    const { pathname } = new URL(request.url ?? '/', `http://${request.headers.host}`);
+    if (pathname === '/ws') {
+      wss.handleUpgrade(request, socket, head, (ws) => {
+        wss.emit('connection', ws, request);
+      });
+    } else {
+      socket.destroy();
+    }
+  });
 
   function broadcast(message: object): void {
     const data = JSON.stringify(message);
@@ -90,6 +127,9 @@ export async function startServer(options: ServerOptions = {}): Promise<void> {
     });
   }
 
+  console.log(`Watching: ${todoPath}`);
+  console.log(`Watching: ${roadmapPath}`);
+
   // WebSocket connection handler
   wss.on('connection', (ws) => {
     ws.on('error', (err) => {
@@ -108,12 +148,6 @@ export async function startServer(options: ServerOptions = {}): Promise<void> {
 
   process.on('SIGINT', shutdown);
   process.on('SIGTERM', shutdown);
-
-  server.listen(port, () => {
-    console.log(`AGINEAR running at http://localhost:${port}`);
-    console.log(`Watching: ${todoPath}`);
-    console.log(`Watching: ${roadmapPath}`);
-  });
 }
 
 // Allow direct execution via `node server.js`
@@ -121,7 +155,10 @@ const isDirectExecution = process.argv[1]?.endsWith('server.js') ||
   process.argv[1]?.endsWith('server.ts');
 
 if (isDirectExecution) {
-  startServer().catch((err) => {
+  const apiOnly = process.argv.includes('--api-only');
+  const portFlag = process.argv.indexOf('--port');
+  const port = portFlag !== -1 ? parseInt(process.argv[portFlag + 1], 10) : undefined;
+  startServer({ apiOnly, port }).catch((err) => {
     console.error('Failed to start server:', err);
     process.exit(1);
   });

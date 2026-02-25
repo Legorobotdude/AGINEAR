@@ -1,6 +1,6 @@
 {
   "name": "aginear",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Markdown-native project management — CLI, Web GUI, and MCP server. todo.md and roadmap.md are the single source of truth.",
   "type": "module",
   "bin": {

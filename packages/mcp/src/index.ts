@@ -18,7 +18,7 @@ async function main(): Promise<void> {
 
   const server = new McpServer({
     name: 'aginear',
-    version: '0.1.0',
+    version: '0.1.2',
   });
 
   registerTodoTools(server, config.files.todo);

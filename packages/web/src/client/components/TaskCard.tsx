@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import type { Task } from '../hooks/useTodos';
+import { InlineMarkdown } from './InlineMarkdown';
 
 const PRIORITY_COLORS: Record<string, string> = {
   critical: 'bg-red-500',
@@ -41,6 +42,7 @@ interface TaskCardProps {
 }
 
 export function TaskCard({ task, onComplete, onClick }: TaskCardProps): React.ReactElement {
+  const [copied, setCopied] = useState(false);
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: task.id,
     data: { task },
@@ -52,6 +54,14 @@ export function TaskCard({ task, onComplete, onClick }: TaskCardProps): React.Re
     opacity: isDragging ? 0.5 : 1,
   };
 
+  const handleCopyPrompt = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const prompt = `Lets work on this item from todo.md: ${task.title}\n\nWhen done, mark it as complete in todo.md.`;
+    navigator.clipboard.writeText(prompt);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
+
   return (
     <div
       ref={setNodeRef}
@@ -60,8 +70,9 @@ export function TaskCard({ task, onComplete, onClick }: TaskCardProps): React.Re
       {...listeners}
       className={`task-card group ${task.completed ? 'opacity-60' : ''}`}
       onClick={(e) => {
-        // Don't open modal if clicking the checkbox
+        // Don't open modal if clicking the checkbox or copy button
         if ((e.target as HTMLElement).tagName === 'INPUT') return;
+        if ((e.target as HTMLElement).closest('[data-copy-btn]')) return;
         onClick(task);
       }}
     >
@@ -84,9 +95,31 @@ export function TaskCard({ task, onComplete, onClick }: TaskCardProps): React.Re
 
         {/* Content */}
         <div className="flex-1 min-w-0">
-          <p className={`text-sm font-medium leading-snug ${task.completed ? 'line-through text-slate-500' : 'text-slate-200'}`}>
-            {task.title}
-          </p>
+          <div className="flex items-start gap-1">
+            <p className={`flex-1 text-sm font-medium leading-snug ${task.completed ? 'line-through text-slate-500' : 'text-slate-200'}`}>
+              <InlineMarkdown text={task.title} />
+            </p>
+            <div className="relative shrink-0 mt-0.5">
+              <button
+                data-copy-btn
+                onClick={handleCopyPrompt}
+                className="peer p-1 rounded text-transparent group-hover:text-slate-500 transition-colors hover:!text-cyan-400 hover:bg-slate-700/50"
+              >
+                {copied ? (
+                  <svg className="w-3.5 h-3.5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                ) : (
+                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                  </svg>
+                )}
+              </button>
+              <span className="pointer-events-none absolute right-0 top-full mt-1 whitespace-nowrap rounded bg-slate-700 px-2 py-1 text-xs text-slate-200 opacity-0 peer-hover:opacity-100 transition-opacity z-10">
+                {copied ? 'Copied!' : 'Copy prompt for agent'}
+              </span>
+            </div>
+          </div>
 
           {/* Tags */}
           {task.tags.length > 0 && (
