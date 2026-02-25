@@ -1,27 +1,22 @@
-# DevPlan
+# AGINEAR
 
-A developer-first project management tool where `todo.md` and `roadmap.md` are the single source of truth. CLI, Web GUI, and MCP server — all powered by a shared core engine that parses and mutates markdown files losslessly.
+Markdown-native project management. `todo.md` and `roadmap.md` are the single source of truth. CLI, Web GUI, and MCP server — all powered by a lossless markdown engine.
 
 ## Quick Start
 
 ```bash
-# In your repo
-npx devplan init        # Creates todo.md, roadmap.md, .devplan/config.json
-npx devplan list        # View tasks
-npx devplan serve       # Launch web GUI at http://localhost:4040
+npx aginear init        # Creates todo.md, roadmap.md, .devplan/config.json
+npx aginear list        # View tasks
+npx aginear serve       # Launch web GUI at http://localhost:4040
 ```
 
 ## Setup
 
-### Prerequisites
-
-- Node.js >= 18
-
-### Install in a Project
+Requires Node.js >= 18.
 
 ```bash
 cd your-repo
-npx devplan init
+npx aginear init
 ```
 
 This creates:
@@ -35,12 +30,12 @@ your-repo/
 └── .gitignore               # .devplan/ entry appended automatically
 ```
 
-Both markdown files are yours to edit directly — DevPlan preserves every byte of formatting you add (blank lines, prose, comments).
+Both markdown files are yours to edit directly — AGINEAR preserves every byte of formatting you add (blank lines, prose, comments).
 
 ### Install Globally (optional)
 
 ```bash
-npm install -g devplan
+npm install -g aginear
 ```
 
 ---
@@ -123,37 +118,37 @@ status: planned
 
 ```bash
 # List all tasks
-devplan list
-devplan list --section "In Progress"
-devplan list --tag backend
-devplan list --assignee aditya
+aginear list
+aginear list --section "In Progress"
+aginear list --tag backend
+aginear list --assignee aditya
 
 # Add a task
-devplan add "Implement search"
-devplan add "Build dashboard" --section "In Progress" --assign aditya --priority high --tag frontend --tag ui --due 2025-06-01
+aginear add "Implement search"
+aginear add "Build dashboard" --section "In Progress" --assign aditya --priority high --tag frontend --tag ui --due 2025-06-01
 
 # Mark complete / uncomplete
-devplan done "search"              # Fuzzy matches title
-devplan done 3                     # By displayed list number
-devplan done 0e0023                # By ID prefix (shown in list output)
+aginear done "search"              # Fuzzy matches title
+aginear done 3                     # By displayed list number
+aginear done 0e0023                # By ID prefix (shown in list output)
 
 # Move between sections
-devplan move "search" --to "In Progress"
+aginear move "search" --to "In Progress"
 
 # Edit properties
-devplan edit "search" --title "New title" --assign bob --priority medium --due 2025-07-01
+aginear edit "search" --title "New title" --assign bob --priority medium --due 2025-07-01
 
 # Remove
-devplan remove "search"
+aginear remove "search"
 ```
 
 ### Task Identification
 
 All commands that take a `<query>` argument resolve tasks with this strategy:
 
-1. **Numeric** — matches by position in the displayed list (`devplan done 3`)
-2. **6-8 hex chars** — matches by task ID prefix (`devplan done 0e0023`)
-3. **Otherwise** — case-insensitive substring match on task titles (`devplan done "auth flow"`)
+1. **Numeric** — matches by position in the displayed list (`aginear done 3`)
+2. **6-8 hex chars** — matches by task ID prefix (`aginear done 0e0023`)
+3. **Otherwise** — case-insensitive substring match on task titles (`aginear done "auth flow"`)
 
 If multiple tasks match, you'll see a disambiguation list.
 
@@ -161,20 +156,20 @@ If multiple tasks match, you'll see a disambiguation list.
 
 ```bash
 # View roadmap
-devplan roadmap
+aginear roadmap
 
 # Add milestone
-devplan roadmap add "V3 Features" --status planned
+aginear roadmap add "V3 Features" --status planned
 
 # Update milestone
-devplan roadmap update "MVP" --status completed --progress 100
+aginear roadmap update "MVP" --status completed --progress 100
 ```
 
 ### Web GUI
 
 ```bash
-devplan serve              # http://localhost:4040
-devplan serve --port 8080  # Custom port
+aginear serve              # http://localhost:4040
+aginear serve --port 8080  # Custom port
 ```
 
 Features:
@@ -187,7 +182,7 @@ Features:
 ### Initialize
 
 ```bash
-devplan init
+aginear init
 ```
 
 Creates `todo.md`, `roadmap.md`, and `.devplan/config.json` with defaults. Skips any file that already exists. Appends `.devplan/` to `.gitignore`.
@@ -196,7 +191,7 @@ Creates `todo.md`, `roadmap.md`, and `.devplan/config.json` with defaults. Skips
 
 ## MCP Server
 
-DevPlan includes an MCP server so AI coding agents (Claude Desktop, Cursor, etc.) can read and modify your project tasks.
+AGINEAR includes an MCP server so AI coding agents (Claude Desktop, Cursor, Claude Code, etc.) can read and modify your project tasks.
 
 ### Setup for Claude Desktop
 
@@ -205,9 +200,9 @@ Add to your Claude Desktop config (`~/Library/Application Support/Claude/claude_
 ```json
 {
   "mcpServers": {
-    "devplan": {
+    "aginear": {
       "command": "npx",
-      "args": ["devplan", "mcp"],
+      "args": ["aginear", "mcp"],
       "cwd": "/absolute/path/to/your/repo"
     }
   }
@@ -221,9 +216,9 @@ Add to `.cursor/mcp.json` in your project:
 ```json
 {
   "mcpServers": {
-    "devplan": {
+    "aginear": {
       "command": "npx",
-      "args": ["devplan", "mcp", "--cwd", "."]
+      "args": ["aginear", "mcp", "--cwd", "."]
     }
   }
 }
@@ -236,9 +231,9 @@ Add to `.claude/settings.json` in your project:
 ```json
 {
   "mcpServers": {
-    "devplan": {
+    "aginear": {
       "command": "npx",
-      "args": ["devplan", "mcp", "--cwd", "."]
+      "args": ["aginear", "mcp", "--cwd", "."]
     }
   }
 }
@@ -263,7 +258,7 @@ The `search` parameter matches by ID prefix or case-insensitive title substring.
 
 ## Configuration
 
-`.devplan/config.json` is optional. DevPlan uses sensible defaults if it's missing.
+`.devplan/config.json` is optional. AGINEAR uses sensible defaults if it's missing.
 
 ```json
 {
@@ -293,24 +288,24 @@ Config is resolved by walking up from `cwd` looking for `.devplan/config.json` (
 
 ## REST API
 
-When running `devplan serve`, these endpoints are available:
+When running `aginear serve`, these endpoints are available:
 
 ### Todos
 
 | Method | Endpoint | Body | Description |
 |---|---|---|---|
-| `GET` | `/api/todos` | — | Full todo document as JSON |
+| `GET` | `/api/todos` | -- | Full todo document as JSON |
 | `POST` | `/api/todos/tasks` | `{ title, section?, assignee?, tags?, priority?, due? }` | Add task |
 | `PATCH` | `/api/todos/tasks/:id` | `{ title?, assignee?, tags?, priority?, dueDate?, completed? }` | Update task |
-| `DELETE` | `/api/todos/tasks/:id` | — | Remove task |
+| `DELETE` | `/api/todos/tasks/:id` | -- | Remove task |
 | `POST` | `/api/todos/tasks/:id/move` | `{ section, position? }` | Move task |
-| `POST` | `/api/todos/tasks/:id/complete` | — | Toggle completion |
+| `POST` | `/api/todos/tasks/:id/complete` | -- | Toggle completion |
 
 ### Roadmap
 
 | Method | Endpoint | Body | Description |
 |---|---|---|---|
-| `GET` | `/api/roadmap` | — | Full roadmap document as JSON |
+| `GET` | `/api/roadmap` | -- | Full roadmap document as JSON |
 | `PATCH` | `/api/roadmap/milestones/:id` | `{ status?, progress? }` | Update milestone |
 
 ### WebSocket
@@ -327,8 +322,8 @@ Connect to `ws://localhost:4040` (same port). The server broadcasts these messag
 ## Development
 
 ```bash
-git clone <repo>
-cd devplan
+git clone https://github.com/Legorobotdude/AGINEAR.git
+cd AGINEAR
 pnpm install
 pnpm -r build
 pnpm -r test       # 89 tests across core + mcp
@@ -346,6 +341,10 @@ packages/
 
 ### Key Design Decisions
 
-- **No markdown AST library** — Custom line-by-line CST parser that preserves every byte. `serialize(parse(input)) === input`.
-- **No state outside markdown files** — The `.md` files are the database. Config is for preferences only.
-- **No runtime deps for `npx`** — Everything bundles into a single distributable via tsup/Vite.
+- **No markdown AST library** -- Custom line-by-line CST parser that preserves every byte. `serialize(parse(input)) === input`.
+- **No state outside markdown files** -- The `.md` files are the database. Config is for preferences only.
+- **Tiny install** -- Everything bundles into ~94 KB (gzipped) via tsup/Vite with third-party deps installed by npm.
+
+## License
+
+MIT

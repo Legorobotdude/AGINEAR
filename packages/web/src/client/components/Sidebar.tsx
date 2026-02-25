@@ -12,16 +12,16 @@ interface SidebarProps {
 export function Sidebar({ activeView, onViewChange, collapsed, onToggleCollapse }: SidebarProps): React.ReactElement {
   return (
     <aside
-      className={`flex flex-col bg-slate-900 border-r border-slate-700/50 transition-all duration-200 ${
+      className={`flex flex-col bg-slate-950 border-r border-cyan-900/20 transition-all duration-200 ${
         collapsed ? 'w-16' : 'w-56'
       }`}
     >
       {/* Header */}
       <div className="flex items-center gap-2 px-4 h-14 border-b border-slate-700/50 shrink-0">
-        <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-white text-sm shrink-0">
+        <div className="w-8 h-8 rounded-lg bg-cyan-500 shadow-glow-cyan flex items-center justify-center font-bold text-white text-sm shrink-0">
           D
         </div>
-        {!collapsed && <span className="font-semibold text-slate-100 text-lg tracking-tight">DevPlan</span>}
+        {!collapsed && <span className="font-mono font-bold text-slate-100 text-lg tracking-wide">DevPlan</span>}
       </div>
 
       {/* Navigation */}
@@ -30,8 +30,8 @@ export function Sidebar({ activeView, onViewChange, collapsed, onToggleCollapse 
           onClick={() => onViewChange('todos')}
           className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
             activeView === 'todos'
-              ? 'bg-blue-600/20 text-blue-400'
-              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'
+              ? 'bg-cyan-500/10 text-cyan-400'
+              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
           }`}
         >
           <svg className="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -44,8 +44,8 @@ export function Sidebar({ activeView, onViewChange, collapsed, onToggleCollapse 
           onClick={() => onViewChange('roadmap')}
           className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
             activeView === 'roadmap'
-              ? 'bg-blue-600/20 text-blue-400'
-              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'
+              ? 'bg-cyan-500/10 text-cyan-400'
+              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
           }`}
         >
           <svg className="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

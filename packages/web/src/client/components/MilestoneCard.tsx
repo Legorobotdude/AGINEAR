@@ -3,14 +3,14 @@ import type { Milestone, UpdateMilestoneParams } from '../hooks/useRoadmap';
 
 const STATUS_COLORS: Record<string, string> = {
   planned: 'bg-slate-500/20 text-slate-400 border-slate-500/30',
-  'in-progress': 'bg-blue-500/20 text-blue-400 border-blue-500/30',
+  'in-progress': 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30',
   completed: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
   blocked: 'bg-red-500/20 text-red-400 border-red-500/30',
 };
 
 const PROGRESS_COLORS: Record<string, string> = {
   planned: 'bg-slate-400',
-  'in-progress': 'bg-blue-500',
+  'in-progress': 'bg-cyan-500',
   completed: 'bg-emerald-500',
   blocked: 'bg-red-500',
 };
@@ -54,7 +54,7 @@ export function MilestoneCard({ milestone, onUpdate }: MilestoneCardProps): Reac
           milestone.status === 'completed'
             ? 'bg-emerald-500 border-emerald-400'
             : milestone.status === 'in-progress'
-              ? 'bg-blue-500 border-blue-400'
+              ? 'bg-cyan-500 border-cyan-400'
               : milestone.status === 'blocked'
                 ? 'bg-red-500 border-red-400'
                 : 'bg-slate-600 border-slate-500'
@@ -68,7 +68,7 @@ export function MilestoneCard({ milestone, onUpdate }: MilestoneCardProps): Reac
         <div className="flex items-start justify-between gap-3 mb-3">
           <div className="flex-1">
             <h3
-              className="text-base font-semibold text-slate-100 cursor-pointer hover:text-blue-400 transition-colors"
+              className="text-base font-mono font-semibold text-slate-100 cursor-pointer hover:text-cyan-400 transition-colors"
               onClick={() => setExpanded(!expanded)}
             >
               {milestone.title}
@@ -88,7 +88,7 @@ export function MilestoneCard({ milestone, onUpdate }: MilestoneCardProps): Reac
               onChange={(e) => handleStatusChange(e.target.value)}
               onBlur={() => setEditingStatus(false)}
               autoFocus
-              className="text-xs font-medium rounded-full px-2.5 py-1 bg-slate-900 border border-slate-600 text-slate-100 focus:outline-none focus:border-blue-500"
+              className="text-xs font-medium rounded-full px-2.5 py-1 bg-slate-900 border border-slate-600 text-slate-100 focus:outline-none focus:border-cyan-500"
             >
               {STATUS_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -122,7 +122,7 @@ export function MilestoneCard({ milestone, onUpdate }: MilestoneCardProps): Reac
                   }}
                   onBlur={handleProgressSave}
                   autoFocus
-                  className="w-12 text-right bg-slate-900 border border-slate-600 rounded px-1 py-0.5 text-slate-100 focus:outline-none focus:border-blue-500"
+                  className="w-12 text-right bg-slate-900 border border-slate-600 rounded px-1 py-0.5 text-slate-100 focus:outline-none focus:border-cyan-500"
                 />
                 <span className="text-slate-400">%</span>
               </div>
@@ -132,7 +132,7 @@ export function MilestoneCard({ milestone, onUpdate }: MilestoneCardProps): Reac
                   setProgressValue(String(progress));
                   setEditingProgress(true);
                 }}
-                className="text-slate-300 hover:text-blue-400 transition-colors cursor-pointer"
+                className="text-slate-300 hover:text-cyan-400 transition-colors cursor-pointer"
               >
                 {progress}%
               </button>

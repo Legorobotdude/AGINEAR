@@ -2,8 +2,8 @@
 
 ## Backlog
 - [ ] Add CSV/JSON export #feature !medium
-- [ ] Keyboard shortcuts for web GUI #frontend !low
 - [ ] Plugin system for custom metadata #core ^2025-07-01
+- [ ] Keyboard shortcuts for web GUI #frontend !low
 
 ## In Progress
 - [x] Build auth flow @aditya #backend !critical ^2025-04-01

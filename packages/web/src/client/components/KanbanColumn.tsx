@@ -46,8 +46,8 @@ export function KanbanColumn({ section, onComplete, onTaskClick, onAddTask }: Ka
       {/* Header */}
       <div className="px-4 py-3 border-b border-slate-700/50 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <h3 className="font-semibold text-sm text-slate-200">{section.name}</h3>
-          <span className="text-xs font-medium text-slate-500 bg-slate-700/50 px-1.5 py-0.5 rounded-full">
+          <h3 className="font-mono font-semibold text-sm text-slate-200 tracking-wide">{section.name}</h3>
+          <span className="text-xs font-mono font-medium text-cyan-400/60 bg-cyan-500/10 px-1.5 py-0.5 rounded-full">
             {section.tasks.length}
           </span>
         </div>
@@ -57,7 +57,7 @@ export function KanbanColumn({ section, onComplete, onTaskClick, onAddTask }: Ka
       <div
         ref={setNodeRef}
         className={`flex-1 overflow-y-auto p-2 space-y-2 min-h-[100px] transition-colors ${
-          isOver ? 'bg-blue-500/5' : ''
+          isOver ? 'bg-cyan-500/5 ring-1 ring-inset ring-cyan-500/20' : ''
         }`}
       >
         <SortableContext items={taskIds} strategy={verticalListSortingStrategy}>
@@ -87,7 +87,7 @@ export function KanbanColumn({ section, onComplete, onTaskClick, onAddTask }: Ka
             <button
               onClick={handleQuickAdd}
               disabled={adding}
-              className="px-2 py-1 text-xs font-medium text-blue-400 hover:text-blue-300 hover:bg-blue-500/10 rounded transition-colors disabled:opacity-50"
+              className="px-2 py-1 text-xs font-medium text-cyan-400 hover:text-cyan-300 hover:bg-cyan-500/10 rounded transition-colors disabled:opacity-50"
             >
               {adding ? '...' : 'Add'}
             </button>

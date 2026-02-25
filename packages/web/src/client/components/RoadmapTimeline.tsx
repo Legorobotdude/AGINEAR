@@ -16,7 +16,7 @@ export function RoadmapTimeline({ roadmap, onUpdateMilestone }: RoadmapTimelineP
     <div className="flex-1 flex flex-col overflow-hidden">
       {/* Header */}
       <div className="px-6 py-4 border-b border-slate-700/50 shrink-0">
-        <h1 className="text-xl font-bold text-slate-100">{roadmap.title || 'Roadmap'}</h1>
+        <h1 className="text-xl font-mono font-bold text-slate-100 tracking-wide">{roadmap.title || 'Roadmap'}</h1>
         <p className="text-sm text-slate-400 mt-0.5">
           {completed}/{total} milestones completed ({overallProgress}%)
         </p>

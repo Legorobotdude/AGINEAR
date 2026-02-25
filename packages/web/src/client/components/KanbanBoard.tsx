@@ -117,7 +117,7 @@ export function KanbanBoard({
     <div className="flex-1 flex flex-col overflow-hidden">
       {/* Header */}
       <div className="px-6 py-4 border-b border-slate-700/50 shrink-0">
-        <h1 className="text-xl font-bold text-slate-100">{todos.title || 'Tasks'}</h1>
+        <h1 className="text-xl font-mono font-bold text-slate-100 tracking-wide">{todos.title || 'Tasks'}</h1>
         <p className="text-sm text-slate-400 mt-0.5">
           {todos.sections.reduce((sum, s) => sum + s.tasks.length, 0)} tasks across{' '}
           {todos.sections.length} columns

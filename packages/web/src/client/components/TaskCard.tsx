@@ -79,7 +79,7 @@ export function TaskCard({ task, onComplete, onClick }: TaskCardProps): React.Re
             e.stopPropagation();
             onComplete(task.id);
           }}
-          className="mt-1 w-4 h-4 rounded border-slate-600 bg-slate-700 text-blue-500 focus:ring-blue-500 focus:ring-offset-0 shrink-0 cursor-pointer"
+          className="mt-1 w-4 h-4 rounded border-slate-600 bg-slate-700 text-cyan-500 focus:ring-cyan-500 focus:ring-offset-0 shrink-0 cursor-pointer"
         />
 
         {/* Content */}

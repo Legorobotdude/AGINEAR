@@ -1,0 +1,41 @@
+{
+  "name": "aginear",
+  "version": "0.1.0",
+  "description": "Markdown-native project management — CLI, Web GUI, and MCP server. todo.md and roadmap.md are the single source of truth.",
+  "type": "module",
+  "bin": {
+    "aginear": "./cli.js"
+  },
+  "files": [
+    "*.js",
+    "client/**"
+  ],
+  "keywords": [
+    "project-management",
+    "todo",
+    "roadmap",
+    "kanban",
+    "markdown",
+    "cli",
+    "mcp",
+    "devtools"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Legorobotdude/AGINEAR"
+  },
+  "author": "Aditya Bawankule",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "commander": "^12.0.0",
+    "express": "^4.21.0",
+    "ws": "^8.17.0",
+    "chokidar": "^4.0.0",
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^4.3.6"
+  }
+}

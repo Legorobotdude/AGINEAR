@@ -7,10 +7,16 @@
   "scripts": {
     "build": "pnpm -r build",
     "test": "pnpm -r test",
-    "dev": "pnpm -r --parallel dev"
+    "dev": "pnpm -r build && node packages/cli/dist/index.js serve",
+    "publish:build": "pnpm -r build && pnpm exec tsup --config tsup.publish.ts && mkdir -p dist/client && cp -r packages/web/dist/client/* dist/client/ && cp publish-package.json dist/package.json && cp README.md dist/README.md && cp LICENSE dist/LICENSE && node -e \"let f=require('fs'),c=f.readFileSync('dist/cli.js','utf8');if(!c.startsWith('#!'))f.writeFileSync('dist/cli.js','#!/usr/bin/env node\\n'+c)\"",
+    "publish:pack": "pnpm run publish:build && cd dist && npm pack --pack-destination .."
   },
   "engines": {
     "node": ">=18"
   },
-  "packageManager": "pnpm@9.15.0"
+  "packageManager": "pnpm@9.15.0",
+  "devDependencies": {
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0"
+  }
 }
