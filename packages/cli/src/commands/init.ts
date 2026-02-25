@@ -57,5 +57,5 @@ export async function initCommand(): Promise<void> {
     console.log(success('Created .gitignore with .devplan/'));
   }
 
-  console.log(dim('\ndevplan initialized. Edit todo.md to get started.'));
+  console.log(dim('\naginear initialized. Edit todo.md to get started.'));
 }

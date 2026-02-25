@@ -19,9 +19,9 @@ export function Sidebar({ activeView, onViewChange, collapsed, onToggleCollapse 
       {/* Header */}
       <div className="flex items-center gap-2 px-4 h-14 border-b border-slate-700/50 shrink-0">
         <div className="w-8 h-8 rounded-lg bg-cyan-500 shadow-glow-cyan flex items-center justify-center font-bold text-white text-sm shrink-0">
-          D
+          A
         </div>
-        {!collapsed && <span className="font-mono font-bold text-slate-100 text-lg tracking-wide">DevPlan</span>}
+        {!collapsed && <span className="font-mono font-bold text-slate-100 text-lg tracking-wide">AGINEAR</span>}
       </div>
 
       {/* Navigation */}

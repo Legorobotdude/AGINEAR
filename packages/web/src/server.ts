@@ -110,7 +110,7 @@ export async function startServer(options: ServerOptions = {}): Promise<void> {
   process.on('SIGTERM', shutdown);
 
   server.listen(port, () => {
-    console.log(`DevPlan GUI running at http://localhost:${port}`);
+    console.log(`AGINEAR running at http://localhost:${port}`);
     console.log(`Watching: ${todoPath}`);
     console.log(`Watching: ${roadmapPath}`);
   });

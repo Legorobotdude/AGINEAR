@@ -17,7 +17,7 @@ async function main(): Promise<void> {
   const { config } = await loadConfig(cwd);
 
   const server = new McpServer({
-    name: 'devplan',
+    name: 'aginear',
     version: '0.1.0',
   });
 
@@ -29,6 +29,6 @@ async function main(): Promise<void> {
 }
 
 main().catch((err) => {
-  console.error('DevPlan MCP server failed to start:', err);
+  console.error('AGINEAR MCP server failed to start:', err);
   process.exit(1);
 });

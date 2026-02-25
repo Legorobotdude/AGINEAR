@@ -15,13 +15,13 @@ import { roadmapListCommand, roadmapAddCommand, roadmapUpdateCommand } from './c
 const program = new Command();
 
 program
-  .name('devplan')
-  .description('A markdown-native project planning CLI')
+  .name('aginear')
+  .description('Markdown-native project management')
   .version('0.1.0');
 
 program
   .command('init')
-  .description('Initialize a new devplan project in the current directory')
+  .description('Initialize a new aginear project in the current directory')
   .action(initCommand);
 
 program

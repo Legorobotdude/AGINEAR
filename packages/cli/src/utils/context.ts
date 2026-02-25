@@ -29,7 +29,7 @@ export interface RoadmapContext {
 export async function loadTodoContext(): Promise<TodoContext> {
   const { config, configDir } = await loadConfig(process.cwd());
   if (!configDir) {
-    console.error(error('Not a devplan project. Run `devplan init` first.'));
+    console.error(error('Not an aginear project. Run `aginear init` first.'));
     process.exit(1);
   }
 
@@ -55,7 +55,7 @@ export async function saveTodo(ctx: TodoContext): Promise<void> {
 export async function loadRoadmapContext(): Promise<RoadmapContext> {
   const { config, configDir } = await loadConfig(process.cwd());
   if (!configDir) {
-    console.error(error('Not a devplan project. Run `devplan init` first.'));
+    console.error(error('Not an aginear project. Run `aginear init` first.'));
     process.exit(1);
   }
 
