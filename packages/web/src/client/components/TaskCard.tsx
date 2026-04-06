@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import type { Task } from '../hooks/useTodos';
@@ -51,6 +51,7 @@ interface Toast {
 export function TaskCard({ task, onComplete, onClick, onLaunchAgent }: TaskCardProps): React.ReactElement {
   const [copied, setCopied] = useState(false);
   const [launching, setLaunching] = useState(false);
+  const launchingRef = useRef(false);
   const [toast, setToast] = useState<Toast | null>(null);
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: task.id,
@@ -73,9 +74,12 @@ export function TaskCard({ task, onComplete, onClick, onLaunchAgent }: TaskCardP
 
   const handleLaunchAgent = async (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (!onLaunchAgent || launching) return;
+    if (!onLaunchAgent || launchingRef.current) return;
 
+    // Set ref synchronously to prevent concurrent clicks from passing the check
+    launchingRef.current = true;
     setLaunching(true);
+
     try {
       await onLaunchAgent(task);
       showToast(`Agent launched (PID: ${task.id.slice(0, 8)})`, 'success');
@@ -83,6 +87,7 @@ export function TaskCard({ task, onComplete, onClick, onLaunchAgent }: TaskCardP
       const message = err instanceof Error ? err.message : 'Failed to launch agent';
       showToast(message, 'error');
     } finally {
+      launchingRef.current = false;
       setLaunching(false);
     }
   };
