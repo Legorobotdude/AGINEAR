@@ -61,3 +61,12 @@ export {
 // Utils
 export { readMarkdownFile, writeMarkdownFile } from './utils/file-io.js';
 export { loadConfig, findConfigDir } from './utils/config.js';
+
+// Agent launcher
+export {
+  spawnAgent,
+  CommandNotFoundError,
+  SpawnError,
+  type TaskContext,
+  type AgentSpawnResult,
+} from './agent-launcher.js';

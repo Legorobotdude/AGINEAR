@@ -14,6 +14,9 @@ import {
   roadmapDocumentFromCST,
   serializeRoadmap,
   updateMilestone,
+  spawnAgent,
+  CommandNotFoundError,
+  SpawnError,
 } from '@devplan/core';
 
 export interface RouteOptions {
@@ -173,6 +176,73 @@ export function createRoutes(options: RouteOptions): Router {
       const updatedDoc = todoDocumentFromCST(parseTodoCST(serialized));
       res.json(updatedDoc);
     } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      res.status(500).json({ error: msg });
+    }
+  });
+
+  // ---- Agent Launch route ----
+
+  router.post('/api/todos/tasks/:id/agent', async (req: Request, res: Response) => {
+    try {
+      const { id } = req.params;
+      const { command } = req.body;
+      const agentCommand = command || 'claude';
+
+      // Read the todo file and find the task
+      const raw = await readMarkdownFile(todoPath);
+      const cst = parseTodoCST(raw);
+      const doc = todoDocumentFromCST(cst);
+
+      // Find the task by ID (including nested subtasks)
+      let task = null;
+      for (const section of doc.sections) {
+        for (const t of section.tasks) {
+          if (t.id === id) {
+            task = t;
+            break;
+          }
+          // Check subtasks
+          for (const sub of t.subtasks) {
+            if (sub.id === id) {
+              task = sub;
+              break;
+            }
+          }
+          if (task) break;
+        }
+        if (task) break;
+      }
+
+      if (!task) {
+        res.status(404).json({ error: `Task ${id} not found` });
+        return;
+      }
+
+      // Build task context
+      const taskContext = {
+        id: task.id,
+        title: task.title,
+        notes: task.notes,
+        assignee: task.assignee,
+        tags: task.tags,
+        priority: task.priority,
+        dueDate: task.dueDate,
+        completed: task.completed,
+      };
+
+      // Spawn the agent
+      const result = await spawnAgent(taskContext, agentCommand);
+      res.status(202).json(result);
+    } catch (err) {
+      if (err instanceof CommandNotFoundError) {
+        res.status(502).json({ error: err.message });
+        return;
+      }
+      if (err instanceof SpawnError) {
+        res.status(500).json({ error: err.message });
+        return;
+      }
       const msg = err instanceof Error ? err.message : String(err);
       res.status(500).json({ error: msg });
     }
