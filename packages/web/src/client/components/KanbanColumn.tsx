@@ -9,9 +9,10 @@ interface KanbanColumnProps {
   onComplete: (id: string) => void;
   onTaskClick: (task: Task) => void;
   onAddTask: (params: AddTaskParams) => Promise<void>;
+  onLaunchAgent?: (task: Task) => Promise<void>;
 }
 
-export function KanbanColumn({ section, onComplete, onTaskClick, onAddTask }: KanbanColumnProps): React.ReactElement {
+export function KanbanColumn({ section, onComplete, onTaskClick, onAddTask, onLaunchAgent }: KanbanColumnProps): React.ReactElement {
   const [quickAddValue, setQuickAddValue] = useState('');
   const [adding, setAdding] = useState(false);
 
@@ -61,7 +62,7 @@ export function KanbanColumn({ section, onComplete, onTaskClick, onAddTask }: Ka
       >
         <SortableContext items={taskIds} strategy={verticalListSortingStrategy}>
           {section.tasks.map((task) => (
-            <TaskCard key={task.id} task={task} onComplete={onComplete} onClick={onTaskClick} />
+            <TaskCard key={task.id} task={task} onComplete={onComplete} onClick={onTaskClick} onLaunchAgent={onLaunchAgent} />
           ))}
         </SortableContext>
 

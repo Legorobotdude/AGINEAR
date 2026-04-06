@@ -22,6 +22,7 @@ interface KanbanBoardProps {
   onMoveTask: (id: string, params: MoveTaskParams) => Promise<void>;
   onCompleteTask: (id: string) => Promise<void>;
   onRemoveTask: (id: string) => Promise<void>;
+  onLaunchAgent?: (task: Task) => Promise<void>;
 }
 
 function findTaskInDocument(doc: TodoDocument, taskId: string): Task | null {
@@ -49,6 +50,7 @@ export function KanbanBoard({
   onMoveTask,
   onCompleteTask,
   onRemoveTask,
+  onLaunchAgent,
 }: KanbanBoardProps): React.ReactElement {
   const [activeTask, setActiveTask] = useState<Task | null>(null);
   const [modalTask, setModalTask] = useState<Task | null>(null);
@@ -141,6 +143,7 @@ export function KanbanBoard({
                 onComplete={onCompleteTask}
                 onTaskClick={handleTaskClick}
                 onAddTask={onAddTask}
+                onLaunchAgent={onLaunchAgent}
               />
             ))}
           </div>

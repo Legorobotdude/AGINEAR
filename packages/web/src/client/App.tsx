@@ -2,7 +2,7 @@ import React, { useState, useCallback } from 'react';
 import { Sidebar, type View } from './components/Sidebar';
 import { KanbanBoard } from './components/KanbanBoard';
 import { RoadmapTimeline } from './components/RoadmapTimeline';
-import { useTodos, type TodoDocument } from './hooks/useTodos';
+import { useTodos, type TodoDocument, type Task } from './hooks/useTodos';
 import { useRoadmap, type RoadmapDocument } from './hooks/useRoadmap';
 import { useWebSocket, type WebSocketMessage } from './hooks/useWebSocket';
 
@@ -20,6 +20,7 @@ export function App(): React.ReactElement {
     moveTask,
     completeTask,
     removeTask,
+    launchAgent,
   } = useTodos();
 
   const {
@@ -42,6 +43,10 @@ export function App(): React.ReactElement {
   );
 
   useWebSocket(handleWebSocketMessage);
+
+  const handleLaunchAgent = useCallback(async (task: Task) => {
+    await launchAgent(task.id);
+  }, [launchAgent]);
 
   const loading = activeView === 'todos' ? todosLoading : roadmapLoading;
   const error = activeView === 'todos' ? todosError : roadmapError;
@@ -89,6 +94,7 @@ export function App(): React.ReactElement {
             onMoveTask={moveTask}
             onCompleteTask={completeTask}
             onRemoveTask={removeTask}
+            onLaunchAgent={handleLaunchAgent}
           />
         )}
 

@@ -45,6 +45,13 @@ export interface MoveTaskParams {
   position?: number;
 }
 
+export interface AgentLaunchResult {
+  taskId: string;
+  agentPid: number;
+  status: string;
+  launchedAt: string;
+}
+
 export interface UseTodosReturn {
   todos: TodoDocument | null;
   loading: boolean;
@@ -56,6 +63,7 @@ export interface UseTodosReturn {
   moveTask: (id: string, params: MoveTaskParams) => Promise<void>;
   completeTask: (id: string) => Promise<void>;
   removeTask: (id: string) => Promise<void>;
+  launchAgent: (id: string, command?: string) => Promise<AgentLaunchResult>;
 }
 
 export function useTodos(): UseTodosReturn {
@@ -134,5 +142,19 @@ export function useTodos(): UseTodosReturn {
     setTodos(data);
   }, []);
 
-  return { todos, loading, error, setTodos, fetchTodos, addTask, updateTask, moveTask, completeTask, removeTask };
+  const launchAgent = useCallback(async (id: string, command?: string): Promise<AgentLaunchResult> => {
+    const res = await fetch(`/api/todos/tasks/${encodeURIComponent(id)}/agent`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(command ? { command } : {}),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
+      throw new Error(err.error || `HTTP ${res.status}`);
+    }
+    const data = await res.json();
+    return data;
+  }, []);
+
+  return { todos, loading, error, setTodos, fetchTodos, addTask, updateTask, moveTask, completeTask, removeTask, launchAgent };
 }
