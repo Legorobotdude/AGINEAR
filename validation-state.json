@@ -1,0 +1,20 @@
+{
+  "assertions": {
+    "VAL-UI-01": { "status": "pending" },
+    "VAL-UI-02": { "status": "pending" },
+    "VAL-UI-03": { "status": "pending" },
+    "VAL-UI-04": { "status": "pending" },
+    "VAL-UI-05": { "status": "pending" },
+    "VAL-API-01": { "status": "pending" },
+    "VAL-API-02": { "status": "pending" },
+    "VAL-API-03": { "status": "pending" },
+    "VAL-API-04": { "status": "pending" },
+    "VAL-API-05": { "status": "pending" },
+    "VAL-FLOW-01": { "status": "pending" },
+    "VAL-FLOW-02": { "status": "pending" },
+    "VAL-FLOW-03": { "status": "pending" },
+    "VAL-FLOW-04": { "status": "pending" },
+    "VAL-FLOW-05": { "status": "pending" },
+    "VAL-FLOW-06": { "status": "pending" }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "features": [
+    {
+      "id": "api-agent-launch-endpoint",
+      "description": "Implement POST /api/todos/tasks/:id/agent endpoint that extracts task context from todo CST, spawns configured CLI tool (default: 'claude') with task context, and returns process info. Include error handling for: task not found (404), command not found (502), spawn failure (500).",
+      "skillName": "backend-worker",
+      "milestone": "agent-launch",
+      "preconditions": [
+        "@devplan/core package exists with parseTodoCST and serialization functions",
+        "Express server in packages/web/src/api/routes.ts with existing todo routes"
+      ],
+      "expectedBehavior": [
+        "POST /api/todos/tasks/:id/agent returns 202 with {taskId, agentPid, status, launchedAt}",
+        "Task context (title, notes, assignee, tags, priority) extracted and passed to spawned process",
+        "Task not found returns 404 with descriptive message",
+        "Command not found returns 502 with helpful error message",
+        "Spawn failure returns 500 with error details"
+      ],
+      "verificationSteps": [
+        "curl -X POST http://localhost:3000/api/todos/tasks/{valid-id}/agent",
+        "Verify response contains agentPid and status: 'launched'",
+        "Test with invalid task ID - verify 404 response",
+        "Test with missing 'claude' command - verify 502 response",
+        "pnpm --filter @devplan/web test to run endpoint tests"
+      ],
+      "fulfills": ["VAL-API-01", "VAL-API-02", "VAL-API-03", "VAL-API-04", "VAL-API-05"],
+      "status": "pending"
+    },
+    {
+      "id": "ui-launch-agent-button",
+      "description": "Add Launch Agent button to TaskCard component. Button must be visible on all task cards, clickable, show loading state during launch, and display success/error feedback via toast notifications. Button positioned next to Copy Prompt button using existing glassmorphism styling.",
+      "skillName": "frontend-worker",
+      "milestone": "agent-launch",
+      "preconditions": [
+        "API endpoint POST /api/todos/tasks/:id/agent is implemented and working",
+        "TaskCard component exists in packages/web/src/client/components/TaskCard.tsx",
+        "useTodos hook exists for API integration"
+      ],
+      "expectedBehavior": [
+        "Launch Agent button visible on every task card in Kanban board",
+        "Button responds to click events (mouse and keyboard)",
+        "Loading state shows spinner and 'Launching...' text during API request",
+        "Success toast displays with PID after successful launch",
+        "Error toast displays with helpful message on failure",
+        "Button styling matches glassmorphism design with cyan accent"
+      ],
+      "verificationSteps": [
+        "Manual: Use agent-browser to verify button appears on all task cards",
+        "Manual: Click button and verify loading state displays",
+        "Manual: Verify success toast appears with correct PID",
+        "Manual: Test error case and verify error toast displays",
+        "pnpm --filter @devplan/web build - verify no TypeScript errors"
+      ],
+      "fulfills": ["VAL-UI-01", "VAL-UI-02", "VAL-UI-03", "VAL-UI-04", "VAL-UI-05"],
+      "status": "pending"
+    },
+    {
+      "id": "e2e-flow-validation",
+      "description": "Validate end-to-end flow: button click triggers API call, loading state persists until response, success feedback correlates with process spawn, error propagation works, concurrent launches are prevented, and full round-trip completes under 2 seconds.",
+      "skillName": "integration-worker",
+      "milestone": "agent-launch",
+      "preconditions": [
+        "UI Launch Agent button implemented in TaskCard",
+        "API endpoint POST /api/todos/tasks/:id/agent working",
+        "Full stack can be started and API responds"
+      ],
+      "expectedBehavior": [
+        "Clicking Launch Agent button triggers POST to /api/todos/tasks/:id/agent",
+        "Loading state persists from click through API response",
+        "Success toast only shows after confirmed process spawn",
+        "API errors propagate to UI with distinct, actionable messages",
+        "Rapid triple-click results in single API request and single process",
+        "Complete flow (click to toast) completes in under 2 seconds"
+      ],
+      "verificationSteps": [
+        "Manual: Use agent-browser to execute full flow and measure timing",
+        "Manual: Verify network tab shows correct API request",
+        "Manual: Test error propagation with agent-browser",
+        "Manual: Test concurrent click prevention with rapid triple-click",
+        "Document all timing measurements and observations"
+      ],
+      "fulfills": ["VAL-FLOW-01", "VAL-FLOW-02", "VAL-FLOW-03", "VAL-FLOW-04", "VAL-FLOW-05", "VAL-FLOW-06"],
+      "status": "pending"
+    }
+  ]
+}

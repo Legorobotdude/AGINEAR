@@ -1,0 +1,21 @@
+commands:
+  install: pnpm install
+  typecheck: "# No typecheck script configured - use build to check types"
+  build: pnpm -r build
+  test: pnpm -r test
+  lint: "# No lint script configured"
+
+services:
+  devplan-web:
+    start: pnpm --filter @devplan/web dev
+    stop: lsof -ti :3000 | xargs kill 2>/dev/null || true
+    healthcheck: curl -sf http://localhost:3000/api/todos
+    port: 3000
+    depends_on: []
+
+  devplan-serve:
+    start: devplan serve
+    stop: lsof -ti :3000 | xargs kill 2>/dev/null || true
+    healthcheck: curl -sf http://localhost:3000/api/todos
+    port: 3000
+    depends_on: []
