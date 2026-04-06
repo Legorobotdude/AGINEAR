@@ -1,0 +1,20 @@
+{
+  "assertionId": "VAL-API-01",
+  "description": "POST /api/todos/tasks/:id/agent returns 202 with agent details",
+  "status": "pass",
+  "evidence": {
+    "curlCommand": "curl -X POST http://localhost:4043/api/todos/tasks/053ecc75/agent -H 'Content-Type: application/json' -d '{}'",
+    "response": {
+      "taskId": "053ecc75",
+      "agentPid": 22683,
+      "status": "launched",
+      "launchedAt": "2026-04-06T18:43:37.465Z"
+    },
+    "statusCode": 202,
+    "observations": [
+      "API endpoint accepts POST requests",
+      "Returns 202 Accepted status",
+      "Response includes taskId, agentPid, status, and launchedAt fields"
+    ]
+  }
+}

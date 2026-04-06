@@ -1,0 +1,66 @@
+{
+  "featureId": "api-agent-launch-endpoint",
+  "reviewedAt": "2026-04-06T18:15:00Z",
+  "commitId": "3059434769c727d9bcb53db494e4778166e1a8c1",
+  "transcriptSkeletonReviewed": true,
+  "diffReviewed": true,
+  "status": "pass",
+  "codeReview": {
+    "summary": "The implementation is comprehensive and well-structured. The worker created a new agent-launcher.ts module in @devplan/core with proper error handling classes (CommandNotFoundError, SpawnError), added the POST /api/todos/tasks/:id/agent endpoint to Express routes with appropriate error mapping (404, 502, 500), and included 12 new test cases (7 for core module, 5 for route handler). All 96 tests pass. The implementation follows the project's architectural patterns and the validation contract requirements.",
+    "issues": [
+      {
+        "file": "packages/web/src/api/routes.ts",
+        "line": 202,
+        "severity": "non_blocking",
+        "description": "Task lookup only searches 2 levels deep (tasks and their direct subtasks). Per AGENTS.md 'Gotchas' section, findTaskNode/removeTask operations only go 3 levels deep. This is consistent with existing patterns but means deeply nested tasks (4+ levels) won't be found. This is documented behavior in the codebase."
+      },
+      {
+        "file": "packages/core/src/agent-launcher.ts",
+        "line": 84,
+        "severity": "non_blocking",
+        "description": "The spawnAgent function uses detached: true with stdio: 'ignore' which is correct for long-running processes, but there's no timeout or process cleanup handling if the spawned process becomes orphaned. This is acceptable for the current use case but could be documented."
+      },
+      {
+        "file": "packages/web/tests/agent-launch-route.test.ts",
+        "line": 35,
+        "severity": "non_blocking",
+        "description": "Test uses any type for mockReq/mockRes which reduces type safety. Could use better typed mocks but this is consistent with existing test patterns in the codebase."
+      },
+      {
+        "file": "packages/core/src/agent-launcher.ts",
+        "line": 70,
+        "severity": "non_blocking",
+        "description": "The CLAUDE_TASK_CONTEXT environment variable name is hardcoded. Per validation contract VAL-API-03, configuration should be considered for the CLI tool, but the environment variable name could also be made configurable for flexibility."
+      }
+    ]
+  },
+  "sharedStateObservations": [
+    {
+      "area": "conventions",
+      "observation": "The worker correctly followed the existing project pattern for route testing by using findRouteHandler helper to extract route handlers from the Express router. This pattern was already established in the codebase and the worker replicated it accurately.",
+      "evidence": "packages/web/tests/agent-launch-route.test.ts:findRouteHandler uses the same approach as other route tests in the project"
+    },
+    {
+      "area": "skills",
+      "observation": "Worker followed the backend-worker skill procedure correctly. Read necessary files, understood the architecture, implemented with TDD approach (tests first), ran full build and test suite, and provided comprehensive handoff with all required fields.",
+      "evidence": "Transcript shows: created tests first (agent-launcher.test.ts), then implementation, then route tests. All 96 tests passed including 12 new ones. Handoff includes salientSummary, whatWasImplemented, tests, verification, discoveredIssues."
+    },
+    {
+      "area": "conventions",
+      "observation": "The worker properly exported new types and functions from @devplan/core through the index.ts barrel file, maintaining the existing export pattern. This follows the project's architecture where core exports everything for consumption by other packages.",
+      "evidence": "packages/core/src/index.ts includes exports for spawnAgent, CommandNotFoundError, SpawnError, TaskContext, and AgentSpawnResult from ./agent-launcher.js"
+    },
+    {
+      "area": "testing",
+      "observation": "Worker discovered and followed the existing test mocking pattern using vi.mock() from Vitest. The tests properly mock child_process.spawn and @devplan/core dependencies, which is consistent with the testing approach in this codebase.",
+      "evidence": "packages/core/tests/agent-launcher.test.ts uses vi.mock('child_process') and packages/web/tests/agent-launch-route.test.ts uses vi.mock('@devplan/core')"
+    },
+    {
+      "area": "knowledge",
+      "observation": "The worker correctly understood and applied the Read-Parse-Mutate-Serialize-Write pattern described in AGENTS.md. The endpoint reads the todo file, parses to CST, converts to document for reading (not modifying), then spawns the agent without modifying the CST. This correctly uses the read-only document view.",
+      "evidence": "packages/web/src/api/routes.ts:parseTodoCST -> todoDocumentFromCST -> find task -> spawnAgent. No mutation or serialization step since this is a read-only operation."
+    }
+  ],
+  "addressesFailureFrom": null,
+  "summary": "The 'api-agent-launch-endpoint' feature has been successfully implemented with excellent code quality. The worker created 5 new files with 593 lines of code, including comprehensive error handling (CommandNotFoundError, SpawnError), proper HTTP status code mapping (202/404/502/500), and 12 passing test cases. The implementation follows all project patterns, respects the two-layer CST/Document model, and fulfills all validation contract assertions (VAL-API-01 through VAL-API-05). Minor non-blocking observations include the 2-level task search depth (consistent with existing patterns) and some hardcoded values that could be made configurable in future iterations. No shared state gaps requiring updates were found."
+}

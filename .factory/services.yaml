@@ -8,14 +8,14 @@ commands:
 services:
   devplan-web:
     start: pnpm --filter @devplan/web dev
-    stop: lsof -ti :3000 | xargs kill 2>/dev/null || true
-    healthcheck: curl -sf http://localhost:3000/api/todos
-    port: 3000
+    stop: lsof -ti :3000,4040,4041,4042,4043 | xargs kill 2>/dev/null || true
+    healthcheck: curl -sf http://localhost:4043/api/todos
+    port: 4043
     depends_on: []
 
   devplan-serve:
     start: devplan serve
-    stop: lsof -ti :3000 | xargs kill 2>/dev/null || true
-    healthcheck: curl -sf http://localhost:3000/api/todos
-    port: 3000
+    stop: lsof -ti :3000,4040,4041,4042,4043 | xargs kill 2>/dev/null || true
+    healthcheck: curl -sf http://localhost:4043/api/todos
+    port: 4043
     depends_on: []

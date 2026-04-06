@@ -1,0 +1,14 @@
+{
+  "assertionId": "VAL-FLOW-02",
+  "description": "Button shows loading state until API responds",
+  "status": "pass",
+  "evidence": {
+    "codeReview": "packages/web/src/client/components/TaskCard.tsx",
+    "observations": [
+      "setLaunching(true) called immediately before API call",
+      "Button disabled state tied to 'launching' variable",
+      "Spinner icon shown when launching=true",
+      "setLaunching(false) called in finally block"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "milestone": "agent-launch",
+  "round": 1,
+  "status": "pass",
+  "assertionsSummary": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "blocked": 0
+  },
+  "passedAssertions": [
+    "VAL-UI-01",
+    "VAL-UI-02",
+    "VAL-UI-03",
+    "VAL-UI-04",
+    "VAL-UI-05",
+    "VAL-API-01",
+    "VAL-API-02",
+    "VAL-API-03",
+    "VAL-API-04",
+    "VAL-API-05",
+    "VAL-FLOW-01",
+    "VAL-FLOW-02",
+    "VAL-FLOW-03",
+    "VAL-FLOW-04",
+    "VAL-FLOW-05",
+    "VAL-FLOW-06"
+  ],
+  "failedAssertions": [],
+  "blockedAssertions": [],
+  "appliedUpdates": [
+    {
+      "target": ".factory/services.yaml",
+      "description": "Updated port from 3000 to 4043 (Vite auto-incremented), expanded healthcheck and stop commands",
+      "source": "setup"
+    },
+    {
+      "target": ".factory/library/user-testing.md",
+      "description": "Added Validation Concurrency table and Flow Validator Guidance for UI, API, and E2E surfaces",
+      "source": "setup"
+    }
+  ],
+  "previousRound": null
+}

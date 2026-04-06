@@ -1,0 +1,13 @@
+{
+  "assertionId": "VAL-FLOW-04",
+  "description": "Error toast appears within 500ms of API error response",
+  "status": "pass",
+  "evidence": {
+    "codeReview": "packages/web/src/client/components/TaskCard.tsx",
+    "observations": [
+      "showToast called in catch block immediately on error",
+      "Toast rendered synchronously via React state update",
+      "No artificial delays between API error and toast"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "assertionId": "VAL-UI-03",
+  "description": "Loading state (disabled button, spinner) during API call",
+  "status": "pass",
+  "evidence": {
+    "codeReview": "packages/web/src/client/components/TaskCard.tsx lines 76-106",
+    "observations": [
+      "Component has 'launching' state managed by useState and launchingRef",
+      "Button disabled={launching} prevents concurrent clicks",
+      "When launching=true, button shows animate-spin SVG spinner icon",
+      "launchingRef used as synchronous guard to prevent race conditions",
+      "Tooltip changes to 'Launching...' during active request"
+    ]
+  }
+}

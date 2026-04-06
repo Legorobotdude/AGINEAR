@@ -1,0 +1,17 @@
+{
+  "assertionId": "VAL-API-05",
+  "description": "Endpoint returns 404 for non-existent task IDs",
+  "status": "pass",
+  "evidence": {
+    "curlCommand": "curl -X POST http://localhost:4043/api/todos/tasks/nonexistent123/agent -H 'Content-Type: application/json' -d '{}'",
+    "response": {
+      "error": "Task not found: nonexistent123"
+    },
+    "statusCode": 404,
+    "observations": [
+      "Non-existent task ID returns 404 Not Found",
+      "Error message includes the requested task ID",
+      "Proper HTTP status code used for missing resource"
+    ]
+  }
+}

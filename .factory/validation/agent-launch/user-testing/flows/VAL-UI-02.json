@@ -1,0 +1,14 @@
+{
+  "assertionId": "VAL-UI-02",
+  "description": "Launch Agent button clickable",
+  "status": "pass",
+  "evidence": {
+    "screenshot": ".factory/validation/agent-launch/user-testing/flows/ui-success-toast.png",
+    "observations": [
+      "Successfully clicked button @e6",
+      "API call executed: POST /api/todos/tasks/053ecc75/agent",
+      "Received response: {taskId, agentPid, status, launchedAt}",
+      "Button click triggers agent launch successfully"
+    ]
+  }
+}

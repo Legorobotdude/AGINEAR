@@ -1,0 +1,13 @@
+{
+  "assertionId": "VAL-API-04",
+  "description": "Endpoint returns appropriate error if agent fails to start",
+  "status": "pass",
+  "evidence": {
+    "codeReview": "packages/web/src/api/routes.ts",
+    "observations": [
+      "Route handler has try-catch for agent launch errors",
+      "Returns 500 status code on launch failure",
+      "Error response includes descriptive error message"
+    ]
+  }
+}

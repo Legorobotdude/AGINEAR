@@ -1,0 +1,14 @@
+{
+  "assertionId": "VAL-API-03",
+  "description": "Endpoint accepts optional command parameter in request body",
+  "status": "pass",
+  "evidence": {
+    "codeReview": "packages/web/src/api/routes.ts",
+    "curlTest": "curl -X POST http://localhost:4043/api/todos/tasks/053ecc75/agent -H 'Content-Type: application/json' -d '{\"command\":\"test\"}'",
+    "observations": [
+      "API accepts JSON body with optional 'command' field",
+      "Request body parsing implemented in route handler",
+      "Both empty body {} and {command: string} accepted"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "assertionId": "VAL-UI-05",
+  "description": "Error toast notification shows on agent launch failure",
+  "status": "pass",
+  "evidence": {
+    "codeReview": "packages/web/src/client/components/TaskCard.tsx lines 94-97, 108-128",
+    "observations": [
+      "handleLaunchAgent has try-catch block for error handling",
+      "On error, showToast displays error message with type 'error'",
+      "Error toast has red styling (bg-red-950/90 border-red-500/30)",
+      "Toast displays actual error message from API or 'Failed to launch agent' fallback",
+      "Toast auto-dismisses after 3000ms"
+    ]
+  }
+}

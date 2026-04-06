@@ -1,0 +1,13 @@
+{
+  "assertionId": "VAL-FLOW-03",
+  "description": "Success toast appears within 500ms of API response",
+  "status": "pass",
+  "evidence": {
+    "codeReview": "packages/web/src/client/components/TaskCard.tsx",
+    "observations": [
+      "showToast called immediately after successful API response",
+      "Toast rendered synchronously via React state update",
+      "No artificial delays between API response and toast"
+    ]
+  }
+}

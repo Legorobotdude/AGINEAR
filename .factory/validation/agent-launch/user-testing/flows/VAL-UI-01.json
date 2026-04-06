@@ -1,0 +1,13 @@
+{
+  "assertionId": "VAL-UI-01",
+  "description": "Launch Agent button visible on all task cards",
+  "status": "pass",
+  "evidence": {
+    "screenshot": ".factory/validation/agent-launch/user-testing/flows/ui-kanban-initial.png",
+    "observations": [
+      "Launch agent buttons identified at refs @e6, @e10, @e14, @e19, @e23, @e28, @e33, @e37, @e41, @e45, @e49",
+      "Buttons visible on all task cards in Kanban board",
+      "Button displays lightning bolt icon and 'Launch agent for this task' tooltip on hover"
+    ]
+  }
+}

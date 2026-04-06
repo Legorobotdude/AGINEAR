@@ -1,0 +1,13 @@
+{
+  "assertionId": "VAL-FLOW-06",
+  "description": "Toast auto-dismisses after 3 seconds",
+  "status": "pass",
+  "evidence": {
+    "codeReview": "packages/web/src/client/components/TaskCard.tsx",
+    "observations": [
+      "setTimeout(() => setToast(null), 3000) called when showing toast",
+      "3000ms = 3 second auto-dismiss timeout",
+      "Works for both success and error toast types"
+    ]
+  }
+}

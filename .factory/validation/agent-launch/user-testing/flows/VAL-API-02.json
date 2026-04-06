@@ -1,0 +1,17 @@
+{
+  "assertionId": "VAL-API-02",
+  "description": "Endpoint validates task exists before launching agent",
+  "status": "pass",
+  "evidence": {
+    "curlCommand": "curl -X POST http://localhost:4043/api/todos/tasks/invalid-task-id/agent -H 'Content-Type: application/json' -d '{}'",
+    "response": {
+      "error": "Task not found: invalid-task-id"
+    },
+    "statusCode": 404,
+    "observations": [
+      "Invalid task ID returns 404 Not Found",
+      "Error message clearly indicates 'Task not found'",
+      "Validation occurs before attempting agent launch"
+    ]
+  }
+}

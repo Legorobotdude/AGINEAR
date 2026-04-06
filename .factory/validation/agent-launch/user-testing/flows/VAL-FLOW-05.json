@@ -1,0 +1,14 @@
+{
+  "assertionId": "VAL-FLOW-05",
+  "description": "Button disabled during agent launch to prevent concurrent clicks",
+  "status": "pass",
+  "evidence": {
+    "codeReview": "packages/web/src/client/components/TaskCard.tsx",
+    "observations": [
+      "launchingRef.current checked synchronously at start",
+      "launchingRef.current set to true before async operation",
+      "Button disabled={launching} prevents additional clicks",
+      "Double protection: ref + state against concurrent launches"
+    ]
+  }
+}

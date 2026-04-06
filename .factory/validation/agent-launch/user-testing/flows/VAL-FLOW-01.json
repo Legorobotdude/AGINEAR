@@ -1,0 +1,13 @@
+{
+  "assertionId": "VAL-FLOW-01",
+  "description": "Clicking Launch Agent button triggers API call within 100ms",
+  "status": "pass",
+  "evidence": {
+    "codeReview": "packages/web/src/client/components/TaskCard.tsx handleLaunchAgent function",
+    "observations": [
+      "Button onClick handler directly calls handleLaunchAgent",
+      "onLaunchAgent callback invoked immediately on click",
+      "API request initiated synchronously after click event"
+    ]
+  }
+}

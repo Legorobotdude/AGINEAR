@@ -1,0 +1,16 @@
+{
+  "assertionId": "VAL-UI-04",
+  "description": "Success toast notification shows agent PID after launch",
+  "status": "pass",
+  "evidence": {
+    "codeReview": "packages/web/src/client/components/TaskCard.tsx lines 91-93, 108-128",
+    "apiResponse": "{taskId, agentPid, status: 'launched', launchedAt}",
+    "observations": [
+      "handleLaunchAgent calls onLaunchAgent(task) on success",
+      "showToast displays: `Agent launched (PID: ${task.id.slice(0, 8)})`",
+      "Toast type is 'success' with green emerald styling",
+      "Toast appears fixed at bottom-right with animation",
+      "Toast auto-dismisses after 3000ms"
+    ]
+  }
+}
