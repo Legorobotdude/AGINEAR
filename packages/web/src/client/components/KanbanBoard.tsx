@@ -116,7 +116,7 @@ export function KanbanBoard({
   return (
     <div className="flex-1 flex flex-col overflow-hidden">
       {/* Header */}
-      <div className="px-6 py-4 border-b border-slate-700/50 shrink-0">
+      <div className="px-6 py-4 border-b border-cyan-900/40 shrink-0 bg-black/40 backdrop-blur-md">
         <h1 className="text-xl font-mono font-bold text-slate-100 tracking-wide">{todos.title || 'Tasks'}</h1>
         <p className="text-sm text-slate-400 mt-0.5">
           {todos.sections.reduce((sum, s) => sum + s.tasks.length, 0)} tasks across{' '}
@@ -148,7 +148,7 @@ export function KanbanBoard({
           <DragOverlay dropAnimation={null}>
             {activeTask ? (
               <div className="rotate-2 opacity-90">
-                <TaskCard task={activeTask} onComplete={() => {}} onClick={() => {}} />
+                <TaskCard task={activeTask} onComplete={() => { }} onClick={() => { }} />
               </div>
             ) : null}
           </DragOverlay>

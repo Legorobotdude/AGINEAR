@@ -47,7 +47,7 @@ export function App(): React.ReactElement {
   const error = activeView === 'todos' ? todosError : roadmapError;
 
   return (
-    <div className="flex h-screen bg-slate-900">
+    <div className="flex h-screen bg-black">
       <Sidebar
         activeView={activeView}
         onViewChange={setActiveView}

@@ -44,7 +44,7 @@ export function KanbanColumn({ section, onComplete, onTaskClick, onAddTask }: Ka
   return (
     <div className="kanban-column flex-shrink-0">
       {/* Header */}
-      <div className="px-4 py-3 border-b border-slate-700/50 flex items-center justify-between">
+      <div className="px-4 py-3 border-b border-cyan-900/30 bg-black/30 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <h3 className="font-mono font-semibold text-sm text-slate-200 tracking-wide">{section.name}</h3>
           <span className="text-xs font-mono font-medium text-cyan-400/60 bg-cyan-500/10 px-1.5 py-0.5 rounded-full">
@@ -56,9 +56,8 @@ export function KanbanColumn({ section, onComplete, onTaskClick, onAddTask }: Ka
       {/* Task list */}
       <div
         ref={setNodeRef}
-        className={`flex-1 overflow-y-auto p-2 space-y-2 min-h-[100px] transition-colors ${
-          isOver ? 'bg-cyan-500/5 ring-1 ring-inset ring-cyan-500/20' : ''
-        }`}
+        className={`flex-1 overflow-y-auto p-2 space-y-2 min-h-[100px] transition-colors ${isOver ? 'bg-cyan-500/5 ring-1 ring-inset ring-cyan-500/20' : ''
+          }`}
       >
         <SortableContext items={taskIds} strategy={verticalListSortingStrategy}>
           {section.tasks.map((task) => (
@@ -72,7 +71,7 @@ export function KanbanColumn({ section, onComplete, onTaskClick, onAddTask }: Ka
       </div>
 
       {/* Quick add */}
-      <div className="p-2 border-t border-slate-700/50">
+      <div className="p-2 border-t border-cyan-900/30 bg-black/30">
         <div className="flex items-center gap-1.5">
           <input
             type="text"

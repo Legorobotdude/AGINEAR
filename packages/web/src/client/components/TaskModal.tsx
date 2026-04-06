@@ -72,7 +72,7 @@ export function TaskModal({ task, onSave, onDelete, onClose }: TaskModalProps): 
     <div ref={overlayRef} className="modal-overlay" onClick={handleOverlayClick}>
       <div className="modal-content" onClick={(e) => e.stopPropagation()}>
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-700">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-cyan-900/40 bg-black/40">
           <h2 className="text-lg font-mono font-semibold text-slate-100 tracking-wide">Edit Task</h2>
           <button
             onClick={onClose}
@@ -152,7 +152,7 @@ export function TaskModal({ task, onSave, onDelete, onClose }: TaskModalProps): 
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between px-5 py-4 border-t border-slate-700">
+        <div className="flex items-center justify-between px-5 py-4 border-t border-cyan-900/40 bg-black/40">
           <button
             onClick={handleDelete}
             disabled={deleting}
